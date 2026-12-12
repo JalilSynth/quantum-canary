@@ -1,0 +1,11 @@
+detector,scenario,detection_rate,median_days_to_detect,median_btc_lost_before_alarm,attack_btc,false_alarms_per_year
+robust-z + CUSUM,smash-and-grab,1.0,0.0,15000.0,30000.0,4.0
+robust-z + CUSUM,slow-drain,0.95,4.0,500.0,9000.0,4.0
+robust-z + CUSUM,stealth-drain,0.0,,,2160.0,4.0
+robust-z + CUSUM,reused-whale,0.0,,6000.0,6000.0,4.0
+robust-z + CUSUM,mimicry,0.35,23.0,16104.0,80520.0,4.0
+isolation forest,smash-and-grab,0.65,0.0,30000.0,30000.0,3.0
+isolation forest,slow-drain,0.65,10.0,1100.0,9000.0,3.0
+isolation forest,stealth-drain,0.0,,,2160.0,3.0
+isolation forest,reused-whale,0.05,5.0,6000.0,6000.0,3.0
+isolation forest,mimicry,0.15,26.0,18117.0,80520.0,3.0
