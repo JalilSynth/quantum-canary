@@ -3,9 +3,21 @@
 **How much Bitcoin could a quantum computer steal, how fast could the network move to post-quantum
 signatures, and would anyone notice the first attack?**
 
-Quantum Canary is an agentic data-science project on Bitcoin's quantum risk. It is a reproducible
-pipeline over the full UTXO set, three models, and an LLM analyst that quotes only numbers it can
-trace back to a tool result:
+> ⚠️ **v0.1 runs on synthetic data, not on chain data.** Every figure, chart and detection rate this
+> repo computes comes from a generated dataset whose totals are calibrated to
+> [DefiLlama's](https://defillama.com/quantum-readiness/bitcoin) December 2026 aggregates. Its shape
+> (by year, value and dormancy) and its daily flows are assumptions, so read the results as a test of
+> the method, not as measurements of Bitcoin.
+>
+> **Still missing for real results:** the BigQuery SQL is written but has never been run against the
+> real tables. Someone with a free BigQuery sandbox or a Kaggle account has to run
+> [`notebooks/01_bigquery_snapshot.ipynb`](notebooks/01_bigquery_snapshot.ipynb), save
+> `cohorts.parquet` and `flows.parquet` in `data/`, and then recompute the figures and CanaryBench.
+> The commands are in [Quick start](#quick-start).
+
+Quantum Canary is an agentic data-science project on Bitcoin's quantum risk. It has SQL designed to
+classify the full UTXO set, three models, and an LLM analyst that quotes only numbers it can trace
+back to a tool result:
 
 | Module | Question | Method |
 |---|---|---|
@@ -16,6 +28,7 @@ trace back to a tool result:
 | **Analyst agent** | Any of the above, in plain English, or triage an alarm | LangGraph plan → tools → brief → **grounding check**, free LLMs (Ollama, Groq, Gemini), also served over **MCP** |
 
 ![Exposure](docs/exposure.png)
+*Console on synthetic data.*
 
 ## Why now
 
@@ -29,7 +42,8 @@ trace back to a tool result:
   uncomfortable question of freezing coins that never migrate.
 
 Existing trackers publish a number. This repo publishes the **pipeline, the models and the
-evaluation**, so anyone can re-run them on next month's chain.
+evaluation**, so anyone can run them on the chain once the
+BigQuery step above is done.
 
 ### Myth vs. reality: P vs NP
 
@@ -91,6 +105,7 @@ finding: **flow totals cannot see a patient attacker**. The next step is address
 such as the number of distinct Satoshi-era keys spent per day and how fresh the destinations are.
 
 ![Canary](docs/canary.png)
+*Console on synthetic data with an injected attack.*
 
 ## The agent
 
@@ -123,7 +138,7 @@ streamlit run streamlit_app.py
 qcanary mcp                                      # MCP server over stdio
 ```
 
-Real chain data (free, no card): create a BigQuery sandbox project, then
+Real chain data (free, no card; **not yet tested end to end**): create a BigQuery sandbox project, then
 
 ```bash
 pip install -e ".[bigquery]" && gcloud auth application-default login
@@ -154,6 +169,7 @@ notebooks/         BigQuery / Kaggle notebook for chain data
 
 ## Limits, stated plainly
 
+* The BigQuery queries have not been run on the real tables, and the tests do not cover them.
 * Synthetic numbers are calibrated to the published totals, but their shapes (by year, value,
   dormancy) are assumptions until the BigQuery snapshot replaces them.
 * Transaction weights are typical sizes, good to about 10%.

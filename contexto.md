@@ -14,12 +14,13 @@ todo consultable por un agente LangGraph y por MCP.
 | 2026-12-12 | Amo eligió Quantum Canary entre 3 ideas (las otras: Q-Day Risk Engine y PQ Signature Lab; el Monte Carlo de Q-day quedó como módulo). |
 | 2026-12-12 | Todo gratis: BigQuery sandbox o Kaggle para datos; Ollama/Groq/Gemini free para el LLM; Streamlit Community Cloud para la demo. |
 | 2026-12-12 | Datos sintéticos calibrados a cifras públicas (DefiLlama, dic 2026) para que el repo corra sin credenciales; se etiquetan siempre como sintéticos. |
+| 2026-12-23 | Amo pidió tenerlo público para darse a conocer: se publica la 0.1 con un aviso al inicio del README (datos sintéticos, SQL sin probar en las tablas reales y qué falta). |
 | 2026-12-12 | README, demo y código en inglés; este archivo en español. Commits con autor JalilSynth, sin Co-Authored-By. |
 
 ## Estado
 | Fase | Contenido | Estado |
 |---|---|---|
-| 0.1 | Taxonomía de exposición, SQL BigQuery, migración, Q-day, canario + CanaryBench, agente con verificación de números, MCP, consola Streamlit, CLI, notebook, CI, 27 tests | Hecho (cloud) |
+| 0.1 | Taxonomía de exposición, SQL BigQuery, migración, Q-day, canario + CanaryBench, agente con verificación de números, MCP, consola Streamlit, CLI, notebook, CI, 27 tests | Hecho; publicado en GitHub el 2026-12-23 |
 | 0.2 | Correr notebook 01 con datos reales y actualizar cifras del README | Pendiente (Amo: BigQuery sandbox o Kaggle) |
 | 0.3 | Grabar replay con un LLM real (`qcanary ask ... --record demo/answers.jsonl`) y desplegar en share.streamlit.io | Pendiente |
 | 0.4 | Señales a nivel dirección para el canario (llaves P2PK distintas por día, destinos nuevos) para atrapar stealth-drain y reused-whale | Idea |
